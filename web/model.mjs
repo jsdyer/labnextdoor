@@ -1,7 +1,21 @@
-// Keep transformations separate from the DOM so they can be tested directly.
-export function cleanLines(text) {
-  if (typeof text !== 'string') throw new TypeError('Expected text');
-  const lines = text.split(/\r\n|\r|\n/).map(line => line.trim()).filter(Boolean);
-  const unique = [...new Set(lines)];
-  return { text: unique.join('\n'), count: unique.length, removed: lines.length - unique.length };
+export function measure(id, v) {
+  switch (id) {
+    case 'wind':
+      return { n: 0.5 * 1.2 * 10 * 0.6 * (v / 3.6) ** 2, unit: 'N of drag' };
+    case 'plate':
+      return { n: v * 80, unit: 'of 6,400 pixels' };
+    case 'glider':
+      return { n: Math.hypot(v, 120), unit: 'm to the tag' };
+    case 'muon':
+      return { n: (2 * v - 100) / 100, unit: 'asymmetry' };
+    default:
+      throw Error('Unknown instrument');
+  }
 }
+export const prompts = {
+  wind: 'How do you subtract the force on the supports from the force on the truck?',
+  plate: 'How do you tell a weak trace of mercury from the background signal?',
+  glider:
+    'What does a burst of missing detections look like when the receiver is still working?',
+  muon: 'What changes in the plot when one detector counts more efficiently than another?',
+};

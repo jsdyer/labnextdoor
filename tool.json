@@ -1,16 +1,29 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "labnextdoor",
+  "title": "Lab Next Door",
+  "description": "Explore four Canadian research instruments. Try a measurement, meet the facility behind it and follow a real study or a visitor programme.",
+  "category": "field-kit",
+  "tags": [
+    "science",
+    "laboratories",
+    "research",
+    "tours",
+    "Canada",
+    "TRIUMF",
+    "Saskatoon",
+    "wind",
+    "tunnel",
+    "glider",
+    "physics",
+    "schools"
+  ],
+  "icon": "chart-no-axes-combined",
+  "url": "/labnextdoor/",
+  "source": "https://github.com/jsdyer/labnextdoor",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "reference",
+    "detail": "Reviewed facility descriptions, research reports and visitor information. Teaching diagrams use illustrative inputs."
   }
 }

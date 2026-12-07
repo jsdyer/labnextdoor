@@ -1,40 +1,105 @@
-import { cleanLines } from './model.mjs';
-const input = document.querySelector('#input');
-const output = document.querySelector('#output');
-const status = document.querySelector('#status');
-const copy = document.querySelector('#copy');
-function update() {
-  const result = cleanLines(input.value);
-  output.value = result.text;
-  status.textContent = result.count
-    ? `${result.count} unique ${result.count === 1 ? 'line' : 'lines'}. ${result.removed} ${result.removed === 1 ? 'duplicate' : 'duplicates'} removed.`
-    : 'Paste one item per line or restore the example.';
-  copy.disabled = result.count === 0;
+import { $, el, button, link, read, params, ready, fail } from './common.mjs';
+import { measure, prompts } from './model.mjs';
+import { draw } from './art.mjs';
+async function main() {
+  const { reviewed, first, cases } = await read('labs');
+  let c;
+  $('review').textContent =
+    'Sources checked ' + reviewed + '. Access arrangements can change.';
+  function render() {
+    const v = +$('value').value,
+      m = measure(c.id, v);
+    $('knob').textContent = c.control + ' · ' + v + ' ' + c.unit;
+    $('diagram').innerHTML = draw[c.id](v);
+    $('answer').textContent =
+      m.n.toLocaleString('en-CA', { maximumFractionDigits: 2 }) + ' ' + m.unit;
+    $('caption').textContent = {
+      wind: 'The gold arrow shows drag. Double the wind speed and the force grows fourfold in this model.',
+      plate:
+        'A fictional portrait appears one column at a time. Gold represents stronger signal. Drag across the image or use the slider.',
+      glider:
+        'The circle is the assumed listening range. ' +
+        (m.n <= 250
+          ? 'The tag is in range. A reception is possible.'
+          : 'The tag is outside the example range.'),
+      muon: 'Each bright dot represents one simulated detection. The marker below shows the signed imbalance.',
+    }[c.id];
+  }
+  function choose(r, init = false) {
+    c = r;
+    for (const b of $('tabs').children)
+      b.setAttribute('aria-pressed', String(b.dataset.id === c.id));
+    for (const key of [
+      'home',
+      'question',
+      'signal',
+      'math',
+      'finding',
+      'access',
+    ])
+      $(key).textContent = c[key];
+    $('name').textContent = c.instrument;
+    $('try').textContent = c.challenge;
+    $('ask').textContent = prompts[c.id];
+    Object.assign($('value'), {
+      min: c.min,
+      max: c.max,
+      step: c.step,
+      value: init && params.has('value') ? params.get('value') : c.start,
+    });
+    $('presets').replaceChildren(
+      ...[c.min, c.start, c.max].map((v, i) =>
+        button(i === 1 ? 'Reset' : v + ' ' + c.unit, () => {
+          $('value').value = v;
+          render();
+        }),
+      ),
+    );
+    $('refs').replaceChildren();
+    $('visit').replaceChildren();
+    for (const [label, url] of Object.entries(c.links))
+      $(
+        /tour|access|contact|^Ocean Tracking Network$/i.test(label)
+          ? 'visit'
+          : 'refs',
+      ).append(link(label + ' ↗', url));
+    if (c.doi)
+      $('refs').append(
+        link(
+          'Look up this paper in Research Ledger',
+          '/researchledger/?paper=' + encodeURIComponent(c.doi),
+        ),
+        el(
+          'small',
+          'If the paper is outside the saved sample, select Search Crossref to request this DOI from Crossref.',
+        ),
+      );
+    render();
+  }
+  for (const r of cases) {
+    const b = button(r.tab, () => choose(r));
+    b.dataset.id = r.id;
+    $('tabs').append(b);
+  }
+  $('value').oninput = render;
+  function scan(e) {
+    if (c.id !== 'plate') return;
+    const x = new DOMPoint(e.clientX, e.clientY).matrixTransform(
+      $('diagram').getScreenCTM().inverse(),
+    ).x;
+    $('value').value = Math.round((x - 90) / 4);
+    render();
+  }
+  $('diagram').onpointerdown = scan;
+  $('diagram').onpointermove = (e) => {
+    if (e.buttons) scan(e);
+  };
+  choose(
+    cases.find((r) => r.id === params.get('case')) ||
+      cases.find((r) => r.id === first) ||
+      cases[0],
+    true,
+  );
+  ready(() => ({ case: c.id, value: $('value').value }));
 }
-input.addEventListener('input', update);
-document.querySelector('#sample').addEventListener('click', () => {
-  input.value = input.defaultValue;
-  update();
-});
-document.querySelector('#clear').addEventListener('click', () => {
-  input.value = '';
-  update();
-  input.focus();
-});
-if (navigator.clipboard && window.isSecureContext) {
-  copy.hidden = false;
-  copy.disabled = true;
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(output.value);
-      status.textContent = 'Result copied.';
-    } catch {
-      output.focus();
-      output.select();
-      status.textContent = 'Copy was unavailable. The result is selected so you can copy it manually.';
-    }
-  });
-}
-if (input.value) update();
-// Namespace future preference storage as coolcode:<tool-id>:<key>.
-// Do not persist pasted text or uploads by default.
+main().catch(fail);

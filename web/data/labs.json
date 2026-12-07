@@ -1,0 +1,101 @@
+{
+  "reviewed": "2026-12-07",
+  "first": "wind",
+  "cases": [
+    {
+      "id": "wind",
+      "tab": "A highway truck",
+      "question": "How hard does the air push on a truck?",
+      "instrument": "9 m wind tunnel",
+      "home": "National Research Council Canada · Ottawa, Ontario",
+      "signal": "Air flows past a vehicle on a balance. Researchers measure force at different wind angles and compare designs. A smaller model can reproduce important features of a full-size truck.",
+      "finding": "Transport Canada reports an NRC test with a 30% scale tractor-trailer. For one tandem-axle trailer, adding side skirts gave an estimated saving of 2,900 ± 800 litres per tractor per year. The study assumed 125,000 ± 35,000 km per year at 100 km/h. The balance measured drag. The annual fuel figure came from a calculation.",
+      "access": "Research and commercial testing by arrangement. Ask NRC about a technical visit. No regular public tour is listed on the facility page.",
+      "links": {
+        "NRC facility and project contact": "https://nrc.canada.ca/en/research-development/nrc-facilities/9-m-wind-tunnel-research-facility",
+        "Transport Canada test results and assumptions": "https://tc.canada.ca/en/programs/ecotechnology-vehicles-program/technical-papers/improving-aerodynamic-efficiency-heavy-duty-vehicles-wind-tunnel-test-results-trailer-based-drag-reduction-technologies"
+      },
+      "challenge": "Double the wind speed. Predict how much the drag force grows.",
+      "math": "Drag = ½ × air density × speed² × drag coefficient × frontal area. For this example use 1.2 kg/m³, a coefficient of 0.6 and 10 m². Divide km/h by 3.6 for m/s. The curves illustrate air direction. This simple equation cannot reproduce the study’s fuel estimate.",
+      "control": "Wind speed",
+      "unit": "km/h",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "start": 50
+    },
+    {
+      "id": "plate",
+      "tab": "A faded photograph",
+      "question": "Can you read a photograph through tarnish?",
+      "instrument": "Synchrotron X-ray imaging",
+      "home": "Canadian Light Source · Saskatoon, Saskatchewan",
+      "signal": "A narrow X-ray beam visits points on a metal plate. A detector sorts the emitted X-rays by energy. Count a signal associated with one element at each position and you can build an element map.",
+      "finding": "Researchers studied tarnish on early photographs at the Canadian Light Source. In the follow-up work, a team mapped mercury remaining in the picture particles and recovered portraits beneath surface damage. The team collected those dramatic portrait scans at the Cornell High Energy Synchrotron Source in New York.",
+      "access": "Public and school tours have a booking page. Researchers apply separately for beam time. Check dates with the facility.",
+      "links": {
+        "Canadian Light Source account and original images": "https://www.lightsource.ca/public/news/pre-apr-2019/2018/synchrotron-researchers-uncover-lost-images-from-the-19th-century.php",
+        "Earlier tarnish study": "https://doi.org/10.1186/s40494-018-0171-8",
+        "Portrait recovery paper": "https://doi.org/10.1038/s41598-018-27714-5",
+        "Tour information": "https://www.lightsource.ca/public/tours.php",
+        "Research access": "https://www.lightsource.ca/users/getting-started/applying-for-beamtime.php"
+      },
+      "doi": "10.1038/s41598-018-27714-5",
+      "challenge": "Move the scan across the plate. How early can you recognize the subject?",
+      "math": "This invented silhouette has 80 columns of 80 pixels. Gold marks the stronger simulated signal. A scan of half the columns covers 3,200 points. Real maps require background correction, calibration and evidence for the element assignment.",
+      "control": "Columns scanned",
+      "unit": "of 80",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "start": 53
+    },
+    {
+      "id": "glider",
+      "tab": "A moving snow crab",
+      "question": "How can a robot at sea hear a tagged crab?",
+      "instrument": "Wave Glider and acoustic receiver",
+      "home": "Ocean Tracking Network · Dalhousie University, Halifax, Nova Scotia",
+      "signal": "An acoustic tag transmits a coded sound. A receiver carried by the glider can record the identifier and time. The team combines detections with mission records. A detection places an animal within hearing range, with uncertainty.",
+      "finding": "In a Cape Breton mission described by the Ocean Tracking Network, a Wave Glider travelled 2,800 km over 67 days and detected 111 tagged snow crab. A single animal can generate many detections. A silent interval can also reflect noise, depth or the timing of a transmission.",
+      "access": "Research collaborations and field deployments. Contact the network about a visit or a demonstration ashore. No public ride or ship booking is implied.",
+      "links": {
+        "Mission report · Glider operations (PDF)": "https://oceantrackingnetwork.org/wp-content/uploads/2022/11/OTN-annual-report-DIGITAL-1.pdf#page=8",
+        "Halifax Line and network context": "https://oceantrackingnetwork.org/project/the-worlds-largest-oceanographic-monitoring-system/",
+        "Ocean Tracking Network": "https://oceantrackingnetwork.org/"
+      },
+      "challenge": "Move the receiver past the crab. Can a listening station miss an animal that is still there?",
+      "math": "The tag sits 120 m below the receiver in this invented cross-section. Straight-line separation is √(horizontal gap² + 120²) metres. The assumed 250 m listening radius is a teaching choice. Real detection probability changes with conditions.",
+      "control": "Horizontal gap",
+      "unit": "m",
+      "min": -400,
+      "max": 400,
+      "step": 10,
+      "start": -150
+    },
+    {
+      "id": "muon",
+      "tab": "A very cold magnet",
+      "question": "How do you spot a tiny magnetic field inside a solid?",
+      "instrument": "Muon spin relaxation spectrometer",
+      "home": "TRIUMF · Vancouver, British Columbia",
+      "signal": "Polarized muons stop inside a sample. As they decay, detectors count positrons in different directions. Changes in the count imbalance over time give clues to the local magnetic environment.",
+      "finding": "A 2025 study used the LAMPF spectrometer at TRIUMF to examine iron, selenium and tellurium crystals. For a composition with a superconducting transition at 14.5 K, the team reported spontaneous magnetic fields below the transition. The paper explains how they tested competing explanations.",
+      "access": "TRIUMF offers public tours by booking. Research use requires a separate scientific arrangement. A tour may cover only part of the site.",
+      "links": {
+        "Centre for Molecular and Materials Science": "https://triumf.ca/research/cmms/",
+        "Published study and methods": "https://doi.org/10.1038/s41467-025-61651-y",
+        "Public tours": "https://triumf.ca/visit-us/public-tours/"
+      },
+      "doi": "10.1038/s41467-025-61651-y",
+      "challenge": "Split 100 simulated detections between two identical counters. Where does the imbalance change sign?",
+      "math": "With equal detector efficiencies, asymmetry is (forward − backward) ÷ (forward + backward). Real experiments account for detector differences, background and counting uncertainty, then fit many time bins. One pair of counts cannot determine a field.",
+      "control": "Forward detections",
+      "unit": "of 100",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "start": 62
+    }
+  ]
+}
