@@ -14,7 +14,12 @@ class Quiet(SimpleHTTPRequestHandler):
 
 def exercise(page):
     assert "Ottawa" in page.text_content("#home")
+    page.click("#keep")
     page.locator("#value").press("Home")
+    assert "50 km/h" in page.inner_text("#difference")
+    assert "-694.44 N" in page.inner_text("#difference")
+    page.click("#clear")
+    assert page.is_hidden("#difference")
     assert page.inner_text("#answer") == "0 N of drag"
     page.click("[data-id=plate]")
     page.locator("#value").press("End")

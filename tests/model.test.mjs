@@ -19,3 +19,14 @@ test('draw both ends', () => {
   }))
     for (const v of [0, max]) assert.doesNotMatch(draw[id](v), /NaN|undefined/);
 });
+
+import { validReading, change } from '../web/model.mjs';
+test('kept readings follow the instrument grid and conserve the sign', () => {
+  const g = {min: -400, max: 400, step: 10};
+  for (const x of [-400, 0, 120, 400]) assert(validReading(g, x));
+  for (const x of [-401, NaN, 39, 490]) assert(!validReading(g, x));
+  assert.equal(change('wind', 0, 120).n.toFixed(1), '4000.0');
+  assert.equal(change('glider', -160, 0).n, -80);
+  assert.equal(change('plate', 0, 80).n, 6400);
+  assert.equal(change('muon', 62, 50).n, -0.24);
+});

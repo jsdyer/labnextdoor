@@ -28,12 +28,13 @@
     </header>
     <main id="main">
       <div class="intro">
-        <div class="kicker">
-          Inside Canadian science &nbsp; / &nbsp; Illustrated experiments
+        <div class="ticket">
+          <div class="kicker">Canadian science &nbsp; / &nbsp; Virtual exhibits</div>
+          <h1>{{TITLE}}</h1>
+          <p>{{DESCRIPTION}}</p>
+          {{COMMITMENTS}}
         </div>
-        <h1>{{TITLE}}</h1>
-        <p>{{DESCRIPTION}}</p>
-        {{COMMITMENTS}}
+        <img class="collision" src="./collision.svg" alt="" width="520" height="272" />
       </div>
       <p id="loading" role="status">Opening the collection…</p>
       <noscript
@@ -41,26 +42,31 @@
         below.</noscript
       >
       <div id="work" hidden>
-        <h2>Pick something to investigate</h2>
-        <div id="tabs" class="tabs"></div>
+        <div id="tabs" class="tabs" role="group" aria-label="Pick an experiment"></div>
         <section id="experiment" class="panel">
           <p id="home" class="kicker"></p>
           <h2 id="question"></h2>
-          <div class="split">
+          <div class="split bench">
+            <div class="dials">
+              <label for="value" id="knob"></label>
+              <input type="range" id="value" />
+              <div class="row" id="presets"></div>
+              <p class="big" id="answer" aria-live="polite"></p>
+              <div class="row" id="capture">
+                <button type="button" id="keep">Keep this reading</button>
+                <button type="button" id="clear" hidden>Clear</button>
+              </div>
+              <p id="difference" role="status" hidden></p>
+            </div>
             <figure class="frame">
               <div class="tag">Teaching model · simulated</div>
               <svg viewBox="0 0 500 310" id="diagram" aria-hidden="true"></svg>
               <figcaption id="caption"></figcaption>
             </figure>
-            <div>
+            <div class="explain">
+              <p class="challenge" id="try"></p>
               <h3 id="name"></h3>
               <p id="signal"></p>
-              <p class="challenge" id="try"></p>
-              <label
-                ><span id="knob"></span><input type="range" id="value"
-              /></label>
-              <div class="row" id="presets"></div>
-              <p class="big gap" id="answer" aria-live="polite"></p>
               <details>
                 <summary>Work through the maths</summary>
                 <p id="math"></p>
@@ -68,6 +74,11 @@
             </div>
           </div>
         </section>
+        <div class="actions">
+          <button id="share">Copy view link</button>
+          <button id="print">Print</button>
+          <span id="shared" role="status"></span>
+        </div>
         <section class="split gap">
           <article class="panel">
             <h2>What researchers found</h2>
@@ -82,11 +93,6 @@
             <p id="ask"></p>
           </article>
         </section>
-        <div class="actions">
-          <button id="share">Copy view link</button
-          ><button id="print">Print</button
-          ><span id="shared" role="status"></span>
-        </div>
       </div>
       <!-- common-use-links -->
       <section id="sources">

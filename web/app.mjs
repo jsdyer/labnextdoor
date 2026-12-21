@@ -1,9 +1,37 @@
 import { $, el, button, link, read, params, ready, fail } from './common.mjs';
-import { measure, prompts } from './model.mjs';
+import { measure, prompts, validReading, change } from './model.mjs';
 import { draw } from './art.mjs';
 async function main() {
   const { reviewed, first, cases } = await read('labs');
   let c;
+  const kept = new Map();
+  const number = n => n.toLocaleString('en-CA', { maximumFractionDigits: 2 });
+  const result = reading => number(reading.n) + ' ' + reading.unit;
+  function updateComparison(v) {
+    const saved = kept.get(c.id);
+    const comparing = saved !== undefined;
+    $('keep').textContent = comparing ? 'Replace reading' : 'Keep this reading';
+    $('clear').hidden = $('difference').hidden = !comparing;
+    $('difference').replaceChildren();
+    if (!comparing) return;
+    const prior = measure(c.id, saved);
+    const delta = change(c.id, saved, v);
+    const text = (delta.n > 0 ? '+' : '') + number(delta.n) + ' ' + delta.unit;
+    $('difference').append(
+      el('span', 'Kept at ' + saved + ' ' + c.unit + ' · ' + result(prior)),
+      el('strong', 'Change ' + text),
+    );
+  }
+  $('keep').onclick = () => {
+    kept.set(c.id, +$('value').value);
+    render();
+    $('value').focus();
+  };
+  $('clear').onclick = () => {
+    kept.delete(c.id);
+    render();
+    $('keep').focus();
+  };
   $('review').textContent =
     'Sources checked ' + reviewed + '. Access arrangements can change.';
   function render() {
@@ -11,8 +39,10 @@ async function main() {
       m = measure(c.id, v);
     $('knob').textContent = c.control + ' · ' + v + ' ' + c.unit;
     $('diagram').innerHTML = draw[c.id](v);
-    $('answer').textContent =
-      m.n.toLocaleString('en-CA', { maximumFractionDigits: 2 }) + ' ' + m.unit;
+    $('answer').textContent = result(m);
+    $('shared').textContent = '';
+    $('value').setAttribute('aria-valuetext', v + ' ' + c.unit);
+    updateComparison(v);
     $('caption').textContent = {
       wind: 'The gold arrow shows drag. Double the wind speed and the force grows fourfold in this model.',
       plate:
@@ -27,6 +57,10 @@ async function main() {
   }
   function choose(r, init = false) {
     c = r;
+    const pin = params.get('kept');
+    if (init && params.get('case') === c.id && pin !== null && pin.trim() && validReading(c, Number(pin))) {
+      kept.set(c.id, Number(pin));
+    }
     for (const b of $('tabs').children)
       b.setAttribute('aria-pressed', String(b.dataset.id === c.id));
     for (const key of [
@@ -100,6 +134,10 @@ async function main() {
       cases[0],
     true,
   );
-  ready(() => ({ case: c.id, value: $('value').value }));
+  ready(() => ({
+    case: c.id,
+    value: $('value').value,
+    ...(kept.has(c.id) ? { kept: kept.get(c.id) } : {}),
+  }));
 }
 main().catch(fail);

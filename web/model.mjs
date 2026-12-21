@@ -19,3 +19,13 @@ export const prompts = {
     'What does a burst of missing detections look like when the receiver is still working?',
   muon: 'What changes in the plot when one detector counts more efficiently than another?',
 };
+
+export function validReading(c, value) {
+  return Number.isFinite(value) && value >= c.min && value <= c.max &&
+    Number.isInteger((value - c.min) / c.step);
+}
+
+export function change(id, from, to) {
+  const unit = {wind: 'N', plate: 'pixels', glider: 'm', muon: 'in asymmetry'}[id];
+  return { n: measure(id, to).n - measure(id, from).n, unit };
+}

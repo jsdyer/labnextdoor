@@ -6,6 +6,8 @@ Explore four Canadian research instruments. Try a measurement, meet the facility
 Pick a truck, photograph, tagged animal or cold material. Change the illustrated experiment, then read the actual finding and check public tours or research access with the Canadian facility.
 <!-- /coolcode:guide -->
 
+Choose **Keep this reading**, change the slider and compare the new result with the retained one. Each experiment keeps its own reference setting in memory for this tab. The change uses the unrounded model outputs before display rounding. **Copy view link** includes only the current experiment, its setting and its optional reference value. Older links with just a case and value still work.
+
 ## Evidence and interpretation
 
 web/data/labs.json links each case to facility pages, studies or mission reports. The drawings and visitor settings are original schematic illustrations. The truck force is an idealized estimate. The portrait is fictional. The listening radius is hypothetical. The two muon counters assume equal efficiency. Keep these models distinct from published results. The CLS and Cornell contributions, field mission, NRC fuel assumptions and TRIUMF study are described individually. Study links with DOIs also prepare a Research Ledger lookup. Follow source links for actual visit availability. No affiliation or booking is implied.

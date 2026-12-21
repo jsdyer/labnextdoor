@@ -225,3 +225,79 @@ output {
 .panel h3 {
   margin-top: 0.6rem;
 }
+
+/* Exhibit hall */
+:root{--bg:#eeedf8;--ink:#181832;--line:#bbb9ce;--accent:#3d3398;--gold:#a7f3dd;--muted:#4e4e68}
+header{padding-block:.55rem;border:0;font-size:.82rem}
+header img{width:28px;height:28px}
+.intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;position:relative;isolation:isolate;
+  background:radial-gradient(ellipse at 80% 40%,#322760,#17163a 65%);border-radius:15px 15px 0 0;color:#fff;padding:1.5rem 2rem;overflow:hidden}
+.intro:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.23;background:radial-gradient(#afa9fb 1px,transparent 1px) 0 0/14px 14px;mask-image:linear-gradient(to right,transparent 24%,black)}
+.intro .kicker{color:var(--gold)}
+.intro h1{font-family:'Trebuchet MS',system-ui,sans-serif;font-size:clamp(2rem,5.15vw,4rem);font-weight:850;letter-spacing:-.065em;line-height:1.1;margin:.38rem 0}
+.intro p{max-width:55ch}
+.intro a,.intro small,.intro [data-coolcode-commitments]{color:#dcdaff}
+.intro .collision{width:100%;height:auto}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border-bottom:4px solid #3d3398;counter-reset:exhibit;background:#ada5ce;margin:0}
+.tabs button{display:flex;align-items:center;justify-content:center;gap:.55rem;counter-increment:exhibit;text-align:left;border-radius:0;border:0;padding:.65rem;background:#e0dff3}
+.tabs button:before{content:counter(exhibit,decimal-leading-zero);font:700 .85rem ui-monospace,monospace;color:#62598a}
+.tabs button:hover,.tabs button[aria-pressed=true]{color:white;background:var(--accent)}
+.tabs button[aria-pressed=true]:before,.tabs button:hover:before{color:#a7f3dd}
+.tabs button:focus-visible{outline-offset:-4px;outline-color:#ef8a2d}
+#experiment{border-radius:0 0 14px 14px;background:white;border-top:0}
+#home{margin-bottom:.32rem;font-size:.78rem;letter-spacing:.06em}
+#question{margin-bottom:1rem;font-size:clamp(1.4rem,2.3vw,1.9rem)}
+.bench{grid-template-rows:auto 1fr;gap:.9rem 1.5rem}
+.frame{grid-column:1;grid-row:1/3}
+.dials,.explain{grid-column:2}
+.dials{border-left:4px solid #786adc;background:#f1f1fa;padding:1rem;border-radius:2px 12px 12px 2px}
+#knob{font-size:1.04rem}
+#value{display:block;margin:0;cursor:pointer}
+#presets button{flex:1;padding:.38rem;font-size:.85rem}
+#answer{color:#282268;font-weight:800;font-size:clamp(1.42rem,2.45vw,1.9rem);margin:.7rem 0}
+#capture button{font-size:.86rem}
+#keep{background:#282268;color:white;border:1px solid #282268}
+#keep:hover{background:var(--accent)}
+#difference{margin-top:.65rem;font-size:.95rem}
+#difference strong{display:block;color:#045b54}
+#try{background:#fff6d7;border-left:4px solid #f4ca51;color:#4b350d;font-size:.96rem;padding:.7rem .9rem}
+#experiment summary{color:var(--accent)}
+#work>.actions button{font-size:.9rem}
+#share{background:#282268;color:white}
+@media(max-width:940px){
+  .tabs button{font-size:.9rem}
+  .intro{padding:1rem 1.2rem}
+  .bench{gap:.8rem}
+  .dials{padding:.7rem}
+  #presets{gap:.3rem}
+}
+@media(max-width:740px){
+  header{gap:.25rem}
+  header nav{font-size:.77rem}
+  .intro{display:block;padding:.85rem 1rem}
+  .intro .collision{position:absolute;top:3px;right:0;width:34%;height:76px;object-fit:contain}
+  .intro .kicker{letter-spacing:.06em;max-width:63%;font-size:.67rem}
+  .intro h1{font-size:clamp(1.45rem,7vw,2.4rem);margin:.35rem 0 .65rem}
+  .intro p{font-size:.92rem;line-height:1.38}
+  .intro small{font-size:.78rem}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tabs button{justify-content:flex-start;font-size:.82rem;min-height:44px;gap:.3rem;padding:.38rem .5rem}
+  .tabs button:before{font-size:.74rem}
+  #experiment{padding:.9rem .75rem}
+  #home{font-size:.68rem;letter-spacing:.04em}
+  #question{font-size:1.32rem;margin-bottom:.65rem}
+  .bench{grid-template-rows:auto;gap:.65rem}
+  .dials,.frame,.explain{grid-column:1;grid-row:auto}
+  .frame svg{max-height:240px}
+  #presets button{font-size:.78rem}
+  #capture button{min-height:40px;padding:.35rem .65rem}
+  #answer{margin:.4rem 0}
+  #knob{font-size:.93rem}
+  #presets button{padding:.27rem}
+}
+@media print{
+  .intro{background:white;color:black;padding:0}
+  .intro .collision,.tabs,#capture,#presets,.intro:before{display:none}
+  .intro small,.intro .kicker{color:var(--ink)}
+  .frame{break-inside:avoid}
+}
